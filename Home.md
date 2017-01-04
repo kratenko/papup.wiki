@@ -24,6 +24,7 @@
 
       8: payload size (bytes) uint32
       1: redundancy uint8
+      1: padding uint8
       1: compression uint8
       1: encryption uint8
     -----------------------------
