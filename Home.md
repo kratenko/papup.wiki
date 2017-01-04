@@ -28,7 +28,7 @@
       1: compression uint8
       1: encryption uint8
     -----------------------------
-      11: TOTAL
+     12: TOTAL
 
 ## header3/4 - clear/crypt header
     1+X: nFname
