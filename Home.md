@@ -8,12 +8,13 @@
       5: "PAPUP"
       1: version uint8
      16: uuuuuuuuiiiidddd
-      2: page uint16
-      2: pages uint16
+      4: page uint32
+      4: pages uint32
       2: blocks uint16
       2: columns uint16
     ---------------------
-     30: TOTAL
+     34: TOTAL
+     64: RS'ed
 
 ## header2 - payload header
     
@@ -22,15 +23,18 @@
     Compression: 1, BZIP2(9)
     Encryption: 0, None
 
-      8: payload size (bytes) uint32
+      8: payload size (bytes) uint64
       1: redundancy uint8
-      1: padding uint8
+      1: redundancy_padding uint8
       1: compression uint8
+      1: compression_padding uint8
       1: encryption uint8
+      1: encryption_padding uint8
     -----------------------------
-     12: TOTAL
+     14: TOTAL
+     32: RS'ed
 
-## header3/4 - clear/crypt header
+## header3/4 - clear/crypt meta
     1+X: nFname
     2+X: nnComment
     1+X: MIME-Type
@@ -40,6 +44,16 @@
 
     +-------+-------+--------+--------+-----------+
     | h1    | h2    | h3     | h4     | content   |
-    +-RS1---+-RS2---+-RS-PL-----------------------+
-                             +-crypt--------------+
-                                      +-compress--+
+    +-------+-------+--------+-----------+
+    |       |       |        | compress           |
+    |       |       |        +--------------------+
+    |       |       |        | crypt              |
+    |       |       +--------+--------------------+
+    | RS-1  | RS-2  | RS-content                  |
+    +---------------+-----------------------------+
+
+    +-------------+--------------------------+
+    | page header | page data                |
+    +-------------+--------------------------+
+    | RS(64,34)   |                          |
+    +-------------+--------------------------+
