@@ -34,6 +34,25 @@
      14: TOTAL
      32: RS'ed
 
+### Values for payload header configurations
+
+#### Redundancy
+
+    0x00: no redundancy added (not recommended)
+    0x01: Reed-Solomon(255, 247)
+    0x02: Reed-Solomon(255, 239)
+    0x03: Reed-Solomon(255, 223) (default)
+    0x04: Reed-Solomon(255, 191)
+    0x05: Reed-Solomon(255, 127)
+
+#### Compression
+
+    0x00: no compression
+    0x01: bzip2, compression level 9
+
+#### Encryption
+
+    0x00: no encryption
 ## header3/4 - clear/crypt meta
     1+X: nFname
     2+X: nnComment
